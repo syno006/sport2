@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - GymForce{% endblock %}
+
+{% block hero %}
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    
+    {% if user.is_authenticated %}
+        <!-- Welcome Header -->
+        <div class="text-center mb-5">
+            
+                <div class="avatar-initials">
+                    {{ user.first_name|first|upper }}{{ user.last_name|first|upper }}
+               
+            </div>
+           
+            <div class="role-badge d-inline-block px-4 py-2 rounded-pill mb-4">
+                <i class="fas fa-user-circle me-2"></i>
+                {{ user.get_role_display }}
+            </div>
+        </div>
+
+        
+
+        <!-- Quick Actions -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h4 class="fw-bold text-dark mb-4">
+                    <i class="fas fa-bolt text-warning me-2"></i>Actions rapides
+                </h4>
+                <div class="row">
+                    <div class="col-md-3 col-6 mb-3">
+                        <a href="{% url 'CoursApp:liste_Cours' %}" class="action-btn card text-center border-0 shadow-sm h-100 text-decoration-none">
+                            <div class="card-body p-4">
+                                <div class="action-icon mb-3">
+                                    <div class="icon-circle bg-primary">
+                                        <i class="fas fa-dumbbell text-white"></i>
+                                    </div>
+                                </div>
+                                <h6 class="fw-bold text-dark mb-0">Réserver un cours</h6>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <div class="col-md-3 col-6 mb-3">
+                        <a href="{% url 'abonnement_liste' %}" class="action-btn card text-center border-0 shadow-sm h-100 text-decoration-none">
+                            <div class="card-body p-4">
+                                <div class="action-icon mb-3">
+                                    <div class="icon-circle bg-success">
+                                        <i class="fas fa-id-card text-white"></i>
+                                    </div>
+                                </div>
+                                <h6 class="fw-bold text-dark mb-0">Mon abonnement</h6>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <div class="col-md-3 col-6 mb-3">
+                        <a href="{% url 'gestionfb:afficher' %}" class="action-btn card text-center border-0 shadow-sm h-100 text-decoration-none">
+                            <div class="card-body p-4">
+                                <div class="action-icon mb-3">
+                                    <div class="icon-circle bg-warning">
+                                        <i class="fas fa-comment-alt text-white"></i>
+                                    </div>
+                                </div>
+                                <h6 class="fw-bold text-dark mb-0">Donner un avis</h6>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <div class="col-md-3 col-6 mb-3">
+                        <a href="{% url 'UserApp:profile' %}" class="action-btn card text-center border-0 shadow-sm h-100 text-decoration-none">
+                            <div class="card-body p-4">
+                                <div class="action-icon mb-3">
+                                    <div class="icon-circle bg-info">
+                                        <i class="fas fa-user-edit text-white"></i>
+                                    </div>
+                                </div>
+                                <h6 class="fw-bold text-dark mb-0">Mon profil</h6>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Motivation Section -->
+        <div class="row">
+            <div class="col-12">
+                <div class="motivation-card card border-0 overflow-hidden">
+                    <div class="row g-0">
+                        <div class="col-md-8">
+                            <div class="card-body p-5">
+                                <h3 class="fw-bold text-dark mb-3">Votre parcours commence ici</h3>
+                                <p class="text-muted mb-4">
+                                    Chaque séance est une étape vers vos objectifs. 
+                                    Chez GymForce, nous vous accompagnons dans votre transformation 
+                                    avec des programmes adaptés et un suivi personnalisé.
+                                </p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="badge bg-primary px-3 py-2">
+                                        <i class="fas fa-heartbeat me-1"></i> Santé
+                                    </span>
+                                    <span class="badge bg-success px-3 py-2">
+                                        <i class="fas fa-brain me-1"></i> Mental
+                                    </span>
+                                    <span class="badge bg-warning px-3 py-2">
+                                        <i class="fas fa-bolt me-1"></i> Énergie
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center justify-content-center p-4">
+                            <div class="motivation-icon">
+                                <i class="fas fa-running fa-4x text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Section -->
+        {% if user.role == 'admin' %}
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="admin-card card border-0 shadow">
+                    <div class="card-body p-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h5 class="fw-bold text-dark mb-2">
+                                    <i class="fas fa-shield-alt me-2"></i>Espace Administrateur
+                                </h5>
+                                <p class="text-muted mb-0">
+                                    Gestion complète de la salle de sport, des utilisateurs et des cours.
+                                </p>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <a href="/admin/" class="btn btn-dark px-4 py-2">
+                                    <i class="fas fa-cogs me-2"></i>Panel Admin
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+    {% endif %}
+</div>
+
+<style>
+    /* Avatar Circle */
+    .avatar-circle {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, #007aff, #4dabf7);
+        border-radius: 50%;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 25px rgba(0, 122, 255, 0.2);
+    }
+    
+    .avatar-initials {
+        color: white;
+        font-size: 36px;
+        font-weight: bold;
+    }
+    
+    /* Role Badge */
+    .role-badge {
+        background: linear-gradient(135deg, #f0f7ff, #e3f2fd);
+        color: #007aff;
+        font-weight: 600;
+        border: 2px solid #007aff;
+    }
+    
+    /* Stats Cards */
+    .stats-card {
+        transition: all 0.3s ease;
+        border-radius: 12px;
+    }
+    
+    .stats-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+    }
+    
+    .stats-icon {
+        color: #007aff;
+    }
+    
+    /* Action Buttons */
+    .action-btn {
+        transition: all 0.3s ease;
+        border-radius: 12px;
+    }
+    
+    .action-btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+        text-decoration: none;
+    }
+    
+    .icon-circle {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        font-size: 24px;
+    }
+    
+    /* Motivation Card */
+    .motivation-card {
+        background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+        border-radius: 16px;
+    }
+    
+    .motivation-icon {
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    /* Admin Card */
+    .admin-card {
+        background: linear-gradient(135deg, #0a192f, #1a365d);
+        color: white;
+        border-radius: 12px;
+    }
+    
+    .admin-card .text-muted {
+        color: rgba(255,255,255,0.8) !important;
+    }
+    
+    /* Animations */
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .avatar-circle {
+            width: 80px;
+            height: 80px;
+        }
+        
+        .avatar-initials {
+            font-size: 28px;
+        }
+        
+        .motivation-card .card-body {
+            padding: 2rem !important;
+        }
+    }
+</style>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+{% endblock %}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 40px;
+            line-height: 1.6;
+        }
+        .header { 
+            text-align: center; 
+            margin-bottom: 40px; 
+            border-bottom: 3px solid #333; 
+            padding-bottom: 20px;
+        }
+        .details { 
+            margin: 30px 0; 
+        }
+        .detail-row { 
+            margin: 12px 0; 
+            padding: 8px 0;
+        }
+        .label { 
+            font-weight: bold; 
+            display: inline-block;
+            width: 200px;
+        }
+        .section {
+            margin: 25px 0;
+            padding: 15px;
+            border-left: 4px solid #007bff;
+            background-color: #f8f9fa;
+        }
+        .footer { 
+            margin-top: 60px; 
+            text-align: center; 
+            font-size: 12px; 
+            color: #666;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">GYM PREMIUM</div>
+        <h1>Justificatif de Réservation</h1>
+        <h3>Confirmation de votre cours</h3>
+    </div>
+    
+    <div class="section">
+        <h3>Informations de la Réservation</h3>
+        <div class="details">
+            <div class="detail-row">
+                <span class="label">Numéro de réservation:</span> {{ reservation.id1 }}
+            </div>
+            <div class="detail-row">
+                <span class="label">Client:</span> {{ reservation.user.get_full_name|default:reservation.user.username }}
+            </div>
+            <div class="detail-row">
+                <span class="label">Email:</span> {{ reservation.user.email }}
+            </div>
+            <div class="detail-row">
+                <span class="label">Date de réservation:</span> {{ reservation.dateReservation|date:"d/m/Y à H:i" }}
+            </div>
+            <div class="detail-row">
+                <span class="label">Statut:</span> {{ reservation.get_statut_display }}
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Détails du Cours</h3>
+        <div class="details">
+            <div class="detail-row">
+                <span class="label">Nom du cours:</span> {{ reservation.cours.nom }}
+            </div>
+            <div class="detail-row">
+                <span class="label">Type de cours:</span> {{ reservation.typeCours }}
+            </div>
+            <div class="detail-row">
+                <span class="label">Description:</span> {{ reservation.cours.description }}
+            </div>
+            <div class="detail-row">
+                <span class="label">Date et heure de début:</span> {{ reservation.heureDebut|date:"d/m/Y à H:i" }}
+            </div>
+            <div class="detail-row">
+                <span class="label">Date et heure de fin:</span> {{ reservation.heurefin|date:"d/m/Y à H:i" }}
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Informations du Cours Programmé</h3>
+        <div class="details">
+            <div class="detail-row">
+                <span class="label">Cours programmé du:</span> {{ reservation.cours.dateHeureDebut|date:"d/m/Y à H:i" }}
+            </div>
+            <div class="detail-row">
+                <span class="label">Au:</span> {{ reservation.cours.dateHeureFin|date:"d/m/Y à H:i" }}
+            </div>
+            <div class="detail-row">
+                <span class="label">Statut du cours:</span> {{ reservation.cours.get_statut_display }}
+            </div>
+            <div class="detail-row">
+                <span class="label">Capacité maximum:</span> {{ reservation.cours.capaciteMax }} personnes
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p><strong>Document généré le {% now "d/m/Y à H:i" %}</strong></p>
+        <p>Salle de Sport Premium</p>
+        <p>123 Avenue du Sport, 75000 Paris</p>
+        <p>Tél: +33 1 23 45 67 89 - Email: contact@gym-premium.fr</p>
+        <p>www.gym-premium.fr</p>
+    </div>
+</body>
+</html>

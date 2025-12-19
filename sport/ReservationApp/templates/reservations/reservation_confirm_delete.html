@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Supprimer Réservation{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-danger text-white">
+        <h2>Supprimer la Réservation</h2>
+    </div>
+    <div class="card-body">
+        <p class="alert alert-warning">
+            Êtes-vous sûr de vouloir supprimer définitivement cette réservation ?
+        </p>
+        
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>Détails de la réservation:</h5>
+                <p><strong>Cours:</strong> {{ reservation.cours.nom }}</p>
+                <p><strong>Date:</strong> {{ reservation.heureDebut|date:"d/m/Y H:i" }}</p>
+                <p><strong>Type:</strong> {{ reservation.typeCours }}</p>
+                <p><strong>Statut:</strong> {{ reservation.get_statut_display }}</p>
+            </div>
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Oui, supprimer</button>
+            <a href="{% url 'ReservationApp:reservation_list' %}" class="btn btn-secondary">Non, annuler</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

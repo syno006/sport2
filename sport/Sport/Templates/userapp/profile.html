@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% block title %}Mon Profil - GymForce{% endblock %}
+
+{% block hero %}
+<!-- Empty block to hide hero section on profile page -->
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-10 col-lg-8">
+        <div class="card auth-card">
+            <div class="card-header card-header-primary">
+                <div class="d-flex align-items-center">
+                    
+                    <div>
+                        <h4 class="mb-0">Mon Profil</h4>
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-body p-4 p-md-5">
+                <!-- Profile Update Section -->
+                <div class="profile-section mb-5">
+                    <div class="section-header d-flex align-items-center mb-4">
+                        <div class="section-icon me-3">
+                            <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), #4dabf7); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="mb-1" style="color: var(--text-dark); font-weight: 600;">
+                                Informations personnelles
+                            </h5>
+                            <p class="mb-0" style="color: var(--text-muted); font-size: 0.9rem;">
+                                Mettez à jour vos coordonnées
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            {% for field in form %}
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ field.id_for_label }}" class="form-label">
+                                    {{ field.label }}
+                                    {% if field.field.required %}<span class="text-danger">*</span>{% endif %}
+                                </label>
+                                <div class="input-group">
+                                    {% if field.name == 'email' %}
+                                    <span class="input-group-text" style="background: #f8f9fa; border: 1px solid #e5e8ef; border-right: none;">
+                                        <i class="fas fa-envelope" style="color: var(--primary);"></i>
+                                    </span>
+                                    {% elif field.name == 'phone' %}
+                                    <span class="input-group-text" style="background: #f8f9fa; border: 1px solid #e5e8ef; border-right: none;">
+                                        <i class="fas fa-phone" style="color: var(--primary);"></i>
+                                    </span>
+                                    {% elif field.name == 'first_name' or field.name == 'last_name' %}
+                                    <span class="input-group-text" style="background: #f8f9fa; border: 1px solid #e5e8ef; border-right: none;">
+                                        <i class="fas fa-user" style="color: var(--primary);"></i>
+                                    </span>
+                                    {% elif field.name == 'date_of_birth' %}
+                                    <span class="input-group-text" style="background: #f8f9fa; border: 1px solid #e5e8ef; border-right: none;">
+                                        <i class="fas fa-calendar" style="color: var(--primary);"></i>
+                                    </span>
+                                    {% endif %}
+                                    {{ field }}
+                                </div>
+                                {% if field.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ field.errors }}
+                                </div>
+                                {% endif %}
+                                {% if field.help_text %}
+                                <div class="form-text" style="color: var(--text-muted); font-size: 0.85rem;">
+                                    {{ field.help_text }}
+                                </div>
+                                {% endif %}
+                            </div>
+                            {% endfor %}
+                        </div>
+                        
+                        <div class="text-end mt-4">
+                            <button type="submit" class="btn-main" style="padding: 10px 30px;">
+                                <i class="fas fa-save me-2"></i>Sauvegarder les modifications
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Password Change Section -->
+                <div class="password-section">
+                    <div class="section-header d-flex align-items-center mb-4">
+                        <div class="section-icon me-3">
+                            <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #ff6b6b, #ff8e8e); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white;">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="mb-1" style="color: var(--text-dark); font-weight: 600;">
+                                Sécurité du compte
+                            </h5>
+                            <p class="mb-0" style="color: var(--text-muted); font-size: 0.9rem;">
+                                Changez votre mot de passe régulièrement
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            {% for field in password_form %}
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ field.id_for_label }}" class="form-label">
+                                    {{ field.label }}
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text" style="background: #f8f9fa; border: 1px solid #e5e8ef; border-right: none;">
+                                        <i class="fas fa-key" style="color: #ff6b6b;"></i>
+                                    </span>
+                                    {{ field }}
+                                </div>
+                                {% if field.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ field.errors }}
+                                </div>
+                                {% endif %}
+                                {% if field.help_text %}
+                                <div class="form-text" style="color: var(--text-muted); font-size: 0.85rem;">
+                                    {{ field.help_text }}
+                                </div>
+                                {% endif %}
+                            </div>
+                            {% endfor %}
+                        </div>
+                        
+                        <div class="text-end mt-4">
+                            <button type="submit" name="change_password" class="btn-main" style="background: linear-gradient(135deg, #ff6b6b, #ff8e8e); padding: 10px 30px;">
+                                <i class="fas fa-key me-2"></i>Changer le mot de passe
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} mt-4 d-flex align-items-center" style="border-radius: 10px; border: none; padding: 15px;">
+                            <i class="fas fa-{% if message.tags == 'success' %}check-circle{% else %}exclamation-circle{% endif %} me-3" style="font-size: 1.2rem;"></i>
+                            <div>{{ message }}</div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .profile-section, .password-section {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 25px;
+        border: 1px solid #e5e8ef;
+    }
+    
+    .section-header {
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e5e8ef;
+        margin-bottom: 25px;
+    }
+    
+    .input-group-text {
+        border-radius: 8px 0 0 8px !important;
+    }
+    
+    .form-control {
+        border-radius: 0 8px 8px 0 !important;
+        border-left: none;
+    }
+    
+    .form-control:focus {
+        box-shadow: none;
+        border-color: var(--primary);
+    }
+    
+    .form-control:focus + .input-group-text {
+        border-color: var(--primary);
+    }
+    
+    .btn-main {
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-main:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 122, 255, 0.25);
+    }
+    
+    .profile-icon {
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+</style>
+
+<!-- Font Awesome for icons -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+{% endblock %}

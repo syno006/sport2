@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block title %}Cours Disponibles{% endblock %}
+
+{% block content %}
+
+<h1 style="text-align:center; color:#2c3e50; margin-bottom:20px; font-family:Arial, sans-serif;">
+  Les cours dans notre salle de sport
+</h1>
+
+<!-- Bouton pour consulter le calendrier -->
+<div style="text-align:center; margin-bottom:30px;">
+<a href="{% url 'CoursApp:calendrier' %}"    
+    style="
+         display:inline-block;
+         padding:12px 28px;
+         background-color:#3498db;
+         color:white;
+         text-decoration:none;
+         border-radius:12px;
+         font-weight:600;
+         font-size:1rem;
+         box-shadow:0 4px 10px rgba(0,0,0,0.1);
+         transition: all 0.3s ease;
+       "
+       onmouseover="this.style.backgroundColor='#2980b9'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 15px rgba(0,0,0,0.15)';" 
+       onmouseout="this.style.backgroundColor='#3498db'; this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 10px rgba(0,0,0,0.1)';">
+       Voir le calendrier
+    </a>
+</div>
+
+{% if liste_Cours %}
+  <div style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center;">
+    {% for c in liste_Cours %}
+      <div style="
+        border:1px solid #ddd; 
+        border-radius:12px; 
+        padding:20px; 
+        width:320px; 
+        box-shadow:3px 3px 12px rgba(0,0,0,0.1); 
+        background-color:#fff;
+        font-family:Arial, sans-serif;
+        transition: transform 0.2s;
+      "
+      onmouseover="this.style.transform='scale(1.05)'" 
+      onmouseout="this.style.transform='scale(1)'">
+        
+        <h2 style="margin-top:0; color:#e74c3c;">{{ c.nom }}</h2>
+
+        <p>
+          <strong>Niveau :</strong> 
+          {% if c.niveau == "Débutant" %}
+            <span style="background-color:#3498db; color:white; padding:2px 6px; border-radius:4px;">{{ c.niveau }}</span>
+          {% elif c.niveau == "Intermédiaire" %}
+            <span style="background-color:#f1c40f; color:white; padding:2px 6px; border-radius:4px;">{{ c.niveau }}</span>
+          {% else %}
+            <span style="background-color:#e67e22; color:white; padding:2px 6px; border-radius:4px;">{{ c.niveau }}</span>
+          {% endif %}
+        </p>
+
+        <p><strong>Description :</strong> {{ c.description }}</p>
+        <p><strong>Date :</strong> {{ c.date|date:"d/m/Y" }}</p>
+        <p><strong>Heure :</strong> {{ c.HeureDebut }} - {{ c.HeureFin }}</p>
+        
+        <!-- ADDED: Places disponibles with color coding -->
+        <p><strong>Places disponibles :</strong> 
+            {% if c.available_spots > 0 %}
+                <span style="color:green; font-weight:bold;">{{ c.available_spots }} / {{ c.capaciteMax }}</span>
+            {% else %}
+                <span style="color:red; font-weight:bold;">Complet (0 / {{ c.capaciteMax }})</span>
+            {% endif %}
+        </p>
+        
+        <p><strong>Coach :</strong> {{ c.coach.username }}</p>
+
+        <!-- RESERVATION BUTTON - only enabled if spots available -->
+        {% if c.available_spots > 0 %}
+        <a href="{% url 'ReservationApp:reservation_create' c.id_int %}"   
+           style="
+             display:block; 
+             margin-top:15px; 
+             padding:10px 0; 
+             background-color:#3498db; 
+             color:white; 
+             text-decoration:none; 
+             text-align:center; 
+             border-radius:6px;
+             font-weight:bold;
+             transition: all 0.3s ease;
+           "
+           onmouseover="this.style.backgroundColor='#2980b9'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 15px rgba(0,0,0,0.15)';" 
+           onmouseout="this.style.backgroundColor='#3498db'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+          Réserver
+        </a>
+        {% else %}
+        <button 
+           style="
+             display:block; 
+             margin-top:15px; 
+             padding:10px 0; 
+             width:100%;
+             background-color:#cccccc; 
+             color:#666666; 
+             text-decoration:none; 
+             text-align:center; 
+             border-radius:6px;
+             font-weight:bold;
+             border:none;
+             cursor:not-allowed;
+           ">
+          Complet
+        </button>
+        {% endif %}
+
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p style="text-align:center; color:#999; font-size:18px;">Aucun cours disponible pour le moment.</p>
+{% endif %}
+
+{% endblock %}

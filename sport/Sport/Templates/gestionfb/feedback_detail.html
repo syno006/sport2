@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h4 mb-3">Détail du feedback</h1>
+<div class="card">
+  <div class="card-body">
+    <p><strong>Auteur :</strong> {{ feedback.auteur }}</p>
+    <p><strong>Type :</strong> {{ feedback.get_type_display }}</p>
+    <p><strong>Description :</strong><br>{{ feedback.description }}</p>
+    <p><strong>Priorité :</strong> {{ feedback.get_priorite_display }}</p>
+    <p><strong>Statut :</strong> {{ feedback.get_statut_display }}</p>
+    <p><strong>Cible :</strong> {{ feedback.get_cible_display }}</p>
+    <p><strong>Date :</strong> {{ feedback.date_creation }}</p>
+    <a class="btn btn-secondary" href="{% url 'gestionfb:afficher' %}">Retour</a>
+  </div>
+</div>
+{% endblock %}

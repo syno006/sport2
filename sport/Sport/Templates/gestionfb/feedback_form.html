@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Ajouter un Feedback{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Ajouter un Feedback</h1>
+
+<div class="card">
+  <div class="card-body">
+    <form method="post">
+      {% csrf_token %}
+
+      <!-- Type -->
+      <div class="mb-3">
+        {{ form.type.label_tag }}
+        {{ form.type }}
+      </div>
+
+      <!-- Description (on veut qu'elle soit plus large, ça vient du forms.py) -->
+      <div class="mb-3">
+        {{ form.description.label_tag }}
+        {{ form.description }}
+      </div>
+
+      <!-- Priorité -->
+      <div class="mb-3">
+        {{ form.priorite.label_tag }}
+        {{ form.priorite }}
+      </div>
+
+      <!-- Note : visible seulement si type = avis -->
+      <div class="mb-3" id="note-block" style="display:none;">
+        {{ form.note.label_tag }}
+        {{ form.note }}
+      </div>
+
+      <!-- Statut -->
+      <div class="mb-3">
+        {{ form.statut.label_tag }}
+        {{ form.statut }}
+      </div>
+
+      <!-- Cible -->
+      <div class="mb-3">
+        {{ form.cible.label_tag }}
+        {{ form.cible }}
+      </div>
+
+      <button class="btn btn-primary" type="submit">Enregistrer</button>
+      <a class="btn btn-secondary" href="{% url 'gestionfb:afficher' %}">Annuler</a>
+    </form>
+  </div>
+</div>
+
+<script>
+  const typeSelect = document.getElementById("id_type");
+  const noteBlock = document.getElementById("note-block");
+  const noteInput = document.getElementById("id_note");
+
+  function toggleNote() {
+    if (typeSelect && typeSelect.value === "avis") {
+      noteBlock.style.display = "block";
+    } else {
+      noteBlock.style.display = "none";
+      if (noteInput) {
+        noteInput.value = "";
+      }
+    }
+  }
+
+  // au chargement
+  toggleNote();
+  // quand on change le type
+  if (typeSelect) {
+    typeSelect.addEventListener("change", toggleNote);
+  }
+</script>
+{% endblock %}

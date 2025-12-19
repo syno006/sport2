@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Détails Réservation {{ reservation.id1 }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>Détails de la Réservation #{{ reservation.id1 }}</h2>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Date Réservation:</strong> {{ reservation.dateReservation|date:"d/m/Y H:i" }}</p>
+                <p><strong>Heure Début:</strong> {{ reservation.heureDebut|date:"d/m/Y H:i" }}</p>
+                <p><strong>Heure Fin:</strong> {{ reservation.heurefin|date:"d/m/Y H:i" }}</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Statut:</strong> 
+                    <span class="badge {% if reservation.statut == 'confirme' %}bg-success{% elif reservation.statut == 'annule' %}bg-danger{% else %}bg-warning{% endif %}">
+                        {{ reservation.get_statut_display }}
+                    </span>
+                </p>
+                <p><strong>Type Cours:</strong> {{ reservation.typeCours }}</p>
+                {% if reservation.pdfURL %}
+                <p><strong>PDF:</strong> 
+                    <a href="{{ reservation.pdfURL }}" target="_blank" class="btn btn-sm btn-success">Voir PDF</a>
+                    <a href="{% url 'generate_pdf' reservation.pk %}?download=true" class="btn btn-sm btn-primary">Télécharger</a>
+                </p>
+                {% endif %}
+            </div>
+        </div>
+        
+        {% if reservation.cours %}
+        <div class="mt-4">
+            <h4>Informations du Cours</h4>
+            <p><strong>Nom:</strong> {{ reservation.cours.nom }}</p>
+            <p><strong>Description:</strong> {{ reservation.cours.description }}</p>
+            <p><strong>Date Heure Début:</strong> {{ reservation.cours.dateHeureDebut|date:"d/m/Y H:i" }}</p>
+            <p><strong>Date Heure Fin:</strong> {{ reservation.cours.dateHeureFin|date:"d/m/Y H:i" }}</p>
+            <p><strong>Statut:</strong> {{ reservation.cours.get_statut_display }}</p>
+            <p><strong>Capacité Maximum:</strong> {{ reservation.cours.capaciteMax }}</p>
+        </div>
+        {% endif %}
+        
+        <div class="mt-4">
+            {% if not reservation.pdfURL %}
+            <a href="{% url 'generate_pdf' reservation.pk %}" class="btn btn-success">Générer PDF</a>
+            {% endif %}
+            <a href="{% url 'reservation_update' reservation.pk %}" class="btn btn-warning">Modifier</a>
+            <a href="{% url 'reservation_list' %}" class="btn btn-secondary">Retour à la liste</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

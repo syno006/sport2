@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Modifier Réservation{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>Modifier la Réservation</h2>
+    </div>
+    <div class="card-body">
+        <div class="mb-4">
+            <h5>Détails de la réservation:</h5>
+            <p><strong>Cours:</strong> {{ reservation.cours.nom }}</p>
+            <p><strong>Date:</strong> {{ reservation.heureDebut|date:"d/m/Y H:i" }}</p>
+            <p><strong>Statut actuel:</strong> {{ reservation.get_statut_display }}</p>
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label class="form-label">Nouveau statut:</label>
+                {{ form.statut }}
+            </div>
+            
+            <button type="submit" class="btn btn-warning">Modifier le statut</button>
+            <a href="{% url 'ReservationApp:reservation_list' %}" class="btn btn-secondary">Annuler</a>        </form>
+    </div>
+</div>
+{% endblock %}

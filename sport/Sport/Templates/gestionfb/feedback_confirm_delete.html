@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h4 mb-3">Supprimer le feedback</h1>
+{% if user.is_staff %}
+  <div class="alert alert-warning">
+    Voulez-vous vraiment supprimer le feedback de
+    <strong>{{ object.auteur }}</strong> ?
+  </div>
+{% else %}
+  <div class="alert alert-warning">
+    Voulez-vous vraiment supprimer ce feedback ?
+  </div>
+{% endif %}
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger" type="submit">Oui, supprimer</button>
+  <a class="btn btn-secondary" href="{% url 'gestionfb:afficher' %}">Annuler</a>
+</form>
+{% endblock %}

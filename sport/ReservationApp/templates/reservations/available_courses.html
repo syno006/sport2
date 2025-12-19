@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Cours Disponibles - Réservation{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Cours Disponibles pour Réservation</h2>
+    
+    {% if courses %}
+    <div class="row">
+        {% for course in courses %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">{{ course.nom }}</h5>
+                    <p class="card-text">
+                        <strong>Niveau:</strong> {{ course.get_niveau_display }}<br>
+                        <strong>Date:</strong> {{ course.dateHeureDebut|date:"d/m/Y" }}<br>
+                        <strong>Heure:</strong> {{ course.dateHeureDebut|time:"H:i" }} - {{ course.dateHeureFin|time:"H:i" }}<br>
+                        <strong>Places disponibles:</strong> 
+                        <span class="badge {% if course.available_spots > 0 %}bg-success{% else %}bg-danger{% endif %}">
+                            {{ course.available_spots }} / {{ course.capaciteMax }}
+                        </span>
+                    </p>
+                    <p class="card-text">{{ course.description }}</p>
+                </div>
+                <div class="card-footer">
+                    {% if course.available_spots > 0 %}
+                    <a href="{% url 'ReservationApp:reservation_create' course.id_int %}" 
+                       class="btn btn-primary w-100">
+                       Réserver ce cours
+                    </a>
+                    {% else %}
+                    <button class="btn btn-secondary w-100" disabled>
+                        Complet
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        Aucun cours disponible pour le moment.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

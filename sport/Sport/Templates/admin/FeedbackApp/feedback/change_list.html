@@ -1,0 +1,38 @@
+{% extends "admin/change_list.html" %}
+{% load static %}
+
+{% block result_list %}
+    {{ block.super }}
+    
+    <!-- MINI STATS EN BAS (après "5 feedbacks") -->
+    <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+        <!-- Stats à gauche -->
+        <div style="display: flex; gap: 25px; align-items: center;">
+            <div>
+                <strong>Total:</strong> 
+                <span style="color: #79aec8; font-size: 20px; font-weight: bold;">{{ total_feedbacks }}</span>
+            </div>
+            <div>
+                <strong>Avis:</strong> 
+                <span style="color: #5b80b2; font-size: 20px; font-weight: bold;">{{ total_avis }}</span>
+            </div>
+            <div>
+                <strong>Réclamations:</strong> 
+                <span style="color: #ff9800; font-size: 20px; font-weight: bold;">{{ total_reclamations }}</span>
+            </div>
+            {% if reclamations_urgentes > 0 %}
+            <div style="background: #ffebee; padding: 5px 12px; border-radius: 4px; border-left: 3px solid #f44336;">
+                <strong style="color: #f44336;">⚠️ Urgentes:</strong> 
+                <span style="color: #f44336; font-weight: bold; font-size: 20px;">{{ reclamations_urgentes }}</span>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Bouton à droite -->
+        <div>
+            <a href="{% url 'admin:feedback_statistiques' %}" class="button" style="background: #417690; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px;">
+                📊 Statistiques complètes
+            </a>
+        </div>
+    </div>
+{% endblock %}

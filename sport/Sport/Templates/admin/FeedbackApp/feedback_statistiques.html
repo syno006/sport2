@@ -1,0 +1,233 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Statistiques Feedbacks{% endblock %}
+
+{% block content %}
+<div id="content-main">
+    <h1>📊 Statistiques des Feedbacks</h1>
+    <p class="help">Statistiques globales pour évaluer la satisfaction des membres</p>
+    
+    <!-- Bouton retour -->
+    <div style="margin-bottom: 20px;">
+        
+            <a href="{% url 'admin:FeedbackApp_feedback_changelist' %}" class="button"></a>
+             Retour à la liste des feedbacks
+        </a>
+    </div>
+
+    <!-- CARTES STATISTIQUES PRINCIPALES -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+        <div style="background: #79aec8; color: white; padding: 20px; border-radius: 5px; text-align: center;">
+            <h3 style="margin: 0;">{{ total_feedbacks }}</h3>
+            <p style="margin: 5px 0 0 0;">Total Feedbacks</p>
+            <small>{{ feedbacks_recents }} ce mois</small>
+        </div>
+        
+        <div style="background: #5b80b2; color: white; padding: 20px; border-radius: 5px; text-align: center;">
+            <h3 style="margin: 0;">{{ total_avis }}</h3>
+            <p style="margin: 5px 0 0 0;">Avis</p>
+            <small>{{ pourcentage_avis }}% du total</small>
+        </div>
+        
+        <div style="background: #417690; color: white; padding: 20px; border-radius: 5px; text-align: center;">
+            <h3 style="margin: 0;">{{ total_reclamations }}</h3>
+            <p style="margin: 5px 0 0 0;">Réclamations</p>
+            <small>{{ pourcentage_reclamations }}% du total</small>
+        </div>
+        
+        <div style="background: #205067; color: white; padding: 20px; border-radius: 5px; text-align: center;">
+            <h3 style="margin: 0;">{{ taux_resolution }}%</h3>
+            <p style="margin: 5px 0 0 0;">Taux de Résolution des reclamations</p>
+        </div>
+    </div>
+
+    <!-- ALERTES -->
+    {% if reclamations_urgentes > 0 %}
+    <div style="background: #ffebee; border-left: 4px solid #c62828; padding: 15px; margin-bottom: 20px;">
+        <strong>⚠️ URGENT !</strong> 
+        {{ reclamations_urgentes }} réclamation(s) de <strong>haute priorité</strong> en attente.
+        <a href="{% url 'admin:FeedbackApp_feedback_changelist' %}?type=reclamation&statut=nouveau&priorite=haute">
+            Voir maintenant →
+        </a>
+    </div>
+    {% endif %}
+
+    <!-- TABLEAUX -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
+        <!-- Par type -->
+        <div class="module">
+            <h2>Répartition par Type</h2>
+            <table style="width: 100%;">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th style="text-align: center;">Nombre</th>
+                        <th style="text-align: center;">%</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for stat in stats_par_type %}
+                    <tr class="{% cycle 'row1' 'row2' %}">
+                        <td>
+                            {% if stat.type == 'avis' %}
+                                <span style="background: #5b80b2; color: white; padding: 3px 8px; border-radius: 3px;">Avis</span>
+                            {% else %}
+                                <span style="background: #ff9800; color: white; padding: 3px 8px; border-radius: 3px;">Réclamation</span>
+                            {% endif %}
+                        </td>
+                        <td style="text-align: center;"><strong>{{ stat.total }}</strong></td>
+                        <td style="text-align: center;">{% widthratio stat.total total_feedbacks 100 %}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Par statut -->
+        <div class="module">
+            <h2>Répartition par Statut</h2>
+            <table style="width: 100%;">
+                <thead>
+                    <tr>
+                        <th>Statut</th>
+                        <th style="text-align: center;">Nombre</th>
+                        <th style="text-align: center;">%</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for stat in stats_par_statut %}
+                    <tr class="{% cycle 'row1' 'row2' %}">
+                        <td>
+                            {% if stat.statut == 'nouveau' %}
+                                <span style="background: #9e9e9e; color: white; padding: 3px 8px; border-radius: 3px;">Nouveau</span>
+                            {% elif stat.statut == 'en_cours' %}
+                                <span style="background: #2196f3; color: white; padding: 3px 8px; border-radius: 3px;">En cours</span>
+                            {% elif stat.statut == 'resolu' %}
+                                <span style="background: #4caf50; color: white; padding: 3px 8px; border-radius: 3px;">Résolu</span>
+                            {% endif %}
+                        </td>
+                        <td style="text-align: center;"><strong>{{ stat.total }}</strong></td>
+                        <td style="text-align: center;">{% widthratio stat.total total_feedbacks 100 %}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Par priorité -->
+        <div class="module">
+            <h2>Répartition par Priorité</h2>
+            <table style="width: 100%;">
+                <thead>
+                    <tr>
+                        <th>Priorité</th>
+                        <th style="text-align: center;">Nombre</th>
+                        <th style="text-align: center;">%</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for stat in stats_par_priorite %}
+                    <tr class="{% cycle 'row1' 'row2' %}">
+                        <td>
+                            {% if stat.priorite == 'haute' %}
+                                <span style="background: #f44336; color: white; padding: 3px 8px; border-radius: 3px;">Haute</span>
+                            {% elif stat.priorite == 'moyenne' %}
+                                <span style="background: #ff9800; color: white; padding: 3px 8px; border-radius: 3px;">Moyenne</span>
+                            {% else %}
+                                <span style="background: #4caf50; color: white; padding: 3px 8px; border-radius: 3px;">Basse</span>
+                            {% endif %}
+                        </td>
+                        <td style="text-align: center;"><strong>{{ stat.total }}</strong></td>
+                        <td style="text-align: center;">{% widthratio stat.total total_feedbacks 100 %}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Par cible -->
+        <div class="module">
+            <h2>Répartition par Cible</h2>
+            <table style="width: 100%;">
+                <thead>
+                    <tr>
+                        <th>Cible</th>
+                        <th style="text-align: center;">Nombre</th>
+                        <th style="text-align: center;">%</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for stat in stats_par_cible %}
+                    <tr class="{% cycle 'row1' 'row2' %}">
+                        <td>{{ stat.cible|title }}</td>
+                        <td style="text-align: center;"><strong>{{ stat.total }}</strong></td>
+                        <td style="text-align: center;">{% widthratio stat.total total_feedbacks 100 %}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- INDICATEURS -->
+    <div class="module">
+    <h2>⭐ Satisfaction - Avis</h2>
+    <ul style="list-style: none; padding: 0;">
+        <li style="padding: 10px; border-bottom: 1px solid #eee;">
+            <strong>Note moyenne :</strong>
+            <span style="float: right; color: #ff9800; font-size: 18px;">
+                {% if note_moyenne %}{{ note_moyenne }}/5 ⭐{% else %}N/A{% endif %}
+            </span>
+        </li>
+        <li style="padding: 10px; border-bottom: 1px solid #eee;">
+            <strong>Total avis :</strong>
+            <span style="float: right; color: #5b80b2;">{{ total_avis }}</span>
+        </li>
+        {% for item in avis_par_cible %}
+        <li style="padding: 10px; border-bottom: 1px solid #eee;">
+            <strong>{{ item.cible|title }} :</strong>
+            <span style="float: right;">
+                <span style="color: #607d8b;">{{ item.total }}</span>
+                <span style="color: #9e9e9e; font-size: 0.97em;">
+                    ({{ item.pourcentage }}%)
+                </span>
+            </span>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+        <!-- Réclamations -->
+        <div class="module">
+            <h2>⚠️ Gestion des Réclamations</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li style="padding: 10px; border-bottom: 1px solid #eee;">
+                    <strong>Total :</strong> 
+                    <span style="float: right; color: #ff9800;">{{ total_reclamations }}</span>
+                </li>
+                <li style="padding: 10px; border-bottom: 1px solid #eee; background: #ffebee;">
+                    <strong>🚨 Urgentes (haute priorité) :</strong> 
+                    <span style="float: right; color: #f44336; font-weight: bold;">{{ reclamations_urgentes }}</span>
+                </li>
+                <li style="padding: 10px; border-bottom: 1px solid #eee;">
+                    <strong>Nouveaux :</strong> 
+                    <span style="float: right; color: #9e9e9e;">{{ reclamations_nouveau }}</span>
+                </li>
+                <li style="padding: 10px; border-bottom: 1px solid #eee;">
+                    <strong>En cours :</strong> 
+                    <span style="float: right; color: #2196f3;">{{ reclamations_en_cours }}</span>
+                </li>
+                <li style="padding: 10px; border-bottom: 1px solid #eee;">
+                    <strong>Résolues :</strong> 
+                    <span style="float: right; color: #4caf50;">{{ reclamations_resolues }}</span>
+                </li>
+                <li style="padding: 10px;">
+                    <strong>Taux de résolution :</strong> 
+                    <span style="float: right; color: #2196f3; font-weight: bold;">{{ taux_resolution }}%</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
